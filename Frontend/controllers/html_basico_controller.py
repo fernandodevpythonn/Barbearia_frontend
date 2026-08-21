@@ -4,14 +4,21 @@ from controllers.base_controller import BaseController
 class HTMLBasicoController(BaseController):
     def __init__(self,app):
         self.rotas = [
-            ('/','home', self.pagina_inicial),
+            ('/','pagina_inicial', self.pagina_inicial),
             ('/login','login',self.pagina_login),
-            ('/cadastro','cadastro',self.pagina_cadastro)
+            ('/cadastro','cadastro',self.pagina_cadastro),
+            ('/home','home',self.pagina_home)
         ]
         super().__init__(app)
+        
     def pagina_inicial(self):
-        return render_template("pagina_inicial.html")
+        return render_template("basico/pagina_inicial.html")
+    
+    def pagina_home(self):
+        return render_template("basico/home.html")
+    
     def pagina_login(self):
-        return render_template("login.html")
+        return render_template("login/pagina_login.html")
+    
     def pagina_cadastro(self):
-        return render_template("cadastro.html")
+        return render_template("login/pagina_cadastro.html")
